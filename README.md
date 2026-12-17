@@ -1,16 +1,20 @@
 <p align="center">
-  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="96" alt="BearGram">
+  <img src="TMessagesProj/src/main/res-appicons/mipmap-xxxhdpi/ic_launcher.webp" width="128" alt="BearGram app icon">
 </p>
 
 <h1 align="center">BearGram</h1>
 
 <p align="center">
-  A community-built Telegram client for Android, based on Telegram and ExteraGram sources.
+  A community-built Telegram client for Android, based on Telegram and ExteraGram sources, with the BearGram sunset bear-and-paper-plane identity.
 </p>
 
 <p align="center">
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-GPL--3.0-orange.svg" alt="License"></a>
 </p>
+
+## App icon
+
+The official BearGram launcher icon features a cheerful bear riding a paper plane against a sunset gradient. The same artwork is used for the Android launcher icon and its round legacy variant.
 
 ## Project direction
 
