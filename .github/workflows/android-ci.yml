@@ -16,13 +16,19 @@ concurrency:
 
 jobs:
   build-lite:
-    name: Build Lite ${{ matrix.abi }} APK
+    name: Build Lite ${{ matrix.arch }} APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
     strategy:
       fail-fast: false
       matrix:
-        abi: [arm64, armv7]
+        include:
+          - arch: arm64
+            abi: arm64-v8a
+            task: assembleLiteArm64Debug
+          - arch: armv7
+            abi: armeabi-v7a
+            task: assembleLiteArmv7Debug
 
     steps:
       - name: Check out repository and submodules
@@ -38,7 +44,7 @@ jobs:
           java-version: '17'
 
       - name: Set up Android SDK
-        uses: android-actions/setup-android@v3
+        uses: android-actions/setup-android@v4
 
       - name: Install Android SDK components
         run: |
@@ -67,13 +73,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Lite debug APK
-        run: ./gradlew :TMessagesProj:assembleLite${{ matrix.abi == 'armv7' && 'Armv7' || 'Arm64' }}Debug --no-daemon --stacktrace
+      - name: Build Lite ${{ matrix.arch }} debug APK
+        run: ./gradlew :TMessagesProj:${{ matrix.task }} --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BearGram-lite-${{ matrix.abi }}-debug
-          path: TMessagesProj/build/outputs/apk/lite/${{ matrix.abi }}/debug/*.apk
+          name: BearGram-lite-${{ matrix.arch }}-debug
+          path: TMessagesProj/build/outputs/apk/lite/${{ matrix.arch }}/debug/*.apk
           if-no-files-found: error
           retention-days: 14
