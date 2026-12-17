@@ -47,8 +47,20 @@ jobs:
         uses: android-actions/setup-android@v4
 
       - name: Install Android SDK components
+        shell: bash
         run: |
-          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "cmake;4.0.0" "ndk;29.0.14206865"
+          CMAKE_PACKAGE="$(sdkmanager --list | grep -oE 'cmake;[0-9]+(\.[0-9]+)+' | sort -Vu | tail -n 1)"
+          if [[ -z "$CMAKE_PACKAGE" ]]; then
+            echo "No CMake package was found in the Android SDK repository."
+            exit 1
+          fi
+          CMAKE_VERSION="${CMAKE_PACKAGE#cmake;}"
+          if [[ "$(printf '%s\n' "4.0.0" "$CMAKE_VERSION" | sort -V | head -n 1)" != "4.0.0" ]]; then
+            echo "CMake $CMAKE_VERSION is older than the project's minimum 4.0.0."
+            exit 1
+          fi
+          echo "Installing $CMAKE_PACKAGE"
+          sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "$CMAKE_PACKAGE" "ndk;29.0.14206865"
           yes | sdkmanager --licenses
 
       - name: Create CI-only build credentials
