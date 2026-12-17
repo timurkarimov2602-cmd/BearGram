@@ -1,17 +1,11 @@
 /*
-
  This is the source code of exteraGram for Android.
-
- We do not and cannot prevent the use of our code,
+ We do and cannot prevent the use of our code,
  but be respectful and credit the original author.
-
  Copyright @exteraGram, 2022-2026
-
  Licensed under the GNU GPL v. 3 or later, with the additional terms
  in ADDITIONAL_TERMS.md at the root of the repository.
-
 */
-
 package com.exteragram.messenger.drawer;
 
 import static org.telegram.messenger.AndroidUtilities.dp;
@@ -20,6 +14,7 @@ import android.content.Context;
 import android.graphics.Canvas;
 import android.graphics.PorterDuff;
 import android.graphics.PorterDuffColorFilter;
+import android.graphics.Typeface;
 import android.graphics.drawable.Drawable;
 import android.text.TextUtils;
 import android.util.TypedValue;
@@ -39,14 +34,15 @@ import org.telegram.ui.ActionBar.Theme;
 import org.telegram.ui.Components.LayoutHelper;
 
 public class DrawerMenuItemView extends FrameLayout {
-    private static final int ITEM_HEIGHT_DP = 48;
-    private static final int SELECTOR_RADIUS_DP = 12;
+    // Material 3 navigation drawer metrics.
+    private static final int ITEM_HEIGHT_DP = 56;
+    private static final int SELECTOR_RADIUS_DP = 28;
     private static final int ICON_SIZE_DP = 24;
-    private static final int ICON_START_MARGIN_DP = 20;
-    private static final int ICON_TO_TEXT_SPACING_DP = 24;
+    private static final int ICON_START_MARGIN_DP = 16;
+    private static final int ICON_TO_TEXT_SPACING_DP = 16;
     private static final int TEXT_START_MARGIN_DP = ICON_START_MARGIN_DP + ICON_SIZE_DP + ICON_TO_TEXT_SPACING_DP;
     private static final int TEXT_END_MARGIN_DP = 16;
-    private static final int TEXT_SIZE_DP = 15;
+    private static final int TEXT_SIZE_DP = 14;
 
     private static final int COLOR_KEY_SELECTOR = Theme.key_listSelector;
     private static final int COLOR_KEY_ICON = Theme.key_windowBackgroundWhiteGrayIcon;
@@ -62,7 +58,7 @@ public class DrawerMenuItemView extends FrameLayout {
         setWillNotDraw(false);
         setLayoutParams(new LayoutParams(LayoutParams.MATCH_PARENT, dp(ITEM_HEIGHT_DP)));
         setBackground(createSelectorDrawable());
-        UIUtil.applyScaleStateListAnimator(this, 16, false, false, 2, 0.04f, 1.5f);
+        UIUtil.applyScaleStateListAnimator(this, 16, false, false, 2, 0.02f, 1.5f);
 
         iconView = new ImageView(context);
         iconView.setScaleType(ImageView.ScaleType.CENTER);
@@ -71,7 +67,7 @@ public class DrawerMenuItemView extends FrameLayout {
 
         textView = new TextView(context);
         textView.setTextSize(TypedValue.COMPLEX_UNIT_DIP, TEXT_SIZE_DP);
-        textView.setTypeface(AndroidUtilities.bold());
+        textView.setTypeface(Typeface.create("sans-serif-medium", Typeface.NORMAL));
         textView.setTextColor(Theme.getColor(COLOR_KEY_TEXT));
         textView.setGravity(Gravity.LEFT | Gravity.CENTER_VERTICAL);
         textView.setSingleLine(true);
