@@ -16,9 +16,13 @@ concurrency:
 
 jobs:
   build-lite:
-    name: Build Lite ARM64 APK
+    name: Build Lite ${{ matrix.abi }} APK
     runs-on: ubuntu-latest
     timeout-minutes: 90
+    strategy:
+      fail-fast: false
+      matrix:
+        abi: [arm64, armv7]
 
     steps:
       - name: Check out repository and submodules
@@ -63,13 +67,13 @@ jobs:
       - name: Set up Gradle
         uses: gradle/actions/setup-gradle@v4
 
-      - name: Build Lite ARM64 debug APK
-        run: ./gradlew :TMessagesProj:assembleLiteArm64Debug --no-daemon --stacktrace
+      - name: Build Lite debug APK
+        run: ./gradlew :TMessagesProj:assembleLite${{ matrix.abi == 'armv7' && 'Armv7' || 'Arm64' }}Debug --no-daemon --stacktrace
 
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: BearGram-lite-arm64-debug
-          path: TMessagesProj/build/outputs/apk/lite/arm64/debug/*.apk
+          name: BearGram-lite-${{ matrix.abi }}-debug
+          path: TMessagesProj/build/outputs/apk/lite/${{ matrix.abi }}/debug/*.apk
           if-no-files-found: error
           retention-days: 14
