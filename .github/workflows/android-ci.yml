@@ -61,7 +61,6 @@ jobs:
           fi
           echo "Installing $CMAKE_PACKAGE"
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "$CMAKE_PACKAGE" "ndk;29.0.14206865"
-          yes | sdkmanager --licenses
 
       - name: Create CI-only build credentials
         run: |
