@@ -86,6 +86,11 @@ jobs:
         with:
           validate-wrappers: false
 
+      - name: Install launcher icon generation tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y webp librsvg2-bin
+
       - name: Build Lite ${{ matrix.arch }} debug APK
         run: ./gradlew :TMessagesProj:${{ matrix.task }} --no-daemon --stacktrace
 
