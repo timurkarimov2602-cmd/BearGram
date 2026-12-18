@@ -93,6 +93,6 @@ jobs:
         uses: actions/upload-artifact@v4
         with:
           name: BearGram-lite-${{ matrix.arch }}-debug
-          path: TMessagesProj/build/outputs/apk/lite/${{ matrix.arch }}/debug/*.apk
+          path: TMessagesProj/build/outputs/apk/lite${{ matrix.arch == 'arm64' && 'Arm64' || 'Armv7' }}/debug/*.apk
           if-no-files-found: error
           retention-days: 14
