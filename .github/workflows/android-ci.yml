@@ -62,11 +62,18 @@ jobs:
           echo "Installing $CMAKE_PACKAGE"
           sdkmanager --install "platforms;android-36" "build-tools;36.0.0" "$CMAKE_PACKAGE" "ndk;29.0.14206865"
 
-      - name: Create CI-only build credentials
+      - name: Create build credentials
+        env:
+          BEARGRAM_APP_ID: ${{ secrets.BEARGRAM_APP_ID }}
+          BEARGRAM_APP_HASH: ${{ secrets.BEARGRAM_APP_HASH }}
         run: |
-          cat > API_KEYS <<'EOF'
-          APP_ID = 123456
-          APP_HASH = "00000000000000000000000000000000"
+          if [[ -z "$BEARGRAM_APP_ID" || -z "$BEARGRAM_APP_HASH" ]]; then
+            echo "::error::Set BEARGRAM_APP_ID and BEARGRAM_APP_HASH in repository Actions secrets before building a login-capable APK."
+            exit 1
+          fi
+          cat > API_KEYS <<EOF
+          APP_ID = $BEARGRAM_APP_ID
+          APP_HASH = "$BEARGRAM_APP_HASH"
           MAPS_V2_API = CI_BUILD_WITHOUT_MAPS_KEY
           SIGNING_KEY_PASSWORD = beargram-ci-only
           SIGNING_KEY_ALIAS = beargram-ci
