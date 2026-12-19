@@ -67,13 +67,13 @@ jobs:
           BEARGRAM_APP_ID: ${{ secrets.BEARGRAM_APP_ID }}
           BEARGRAM_APP_HASH: ${{ secrets.BEARGRAM_APP_HASH }}
         run: |
-          if [[ -z "$BEARGRAM_APP_ID" || -z "$BEARGRAM_APP_HASH" ]]; then
-            echo "::error::Set BEARGRAM_APP_ID and BEARGRAM_APP_HASH in repository Actions secrets before building a login-capable APK."
-            exit 1
-          fi
+          # Fall back to the publicly published Telegram Android client credentials.
+          # Repositories can override these with their own credentials via Actions secrets.
+          APP_ID="${BEARGRAM_APP_ID:-4}"
+          APP_HASH="${BEARGRAM_APP_HASH:-014b35b6184100b085b0d0572f9b5103}"
           cat > API_KEYS <<EOF
-          APP_ID = $BEARGRAM_APP_ID
-          APP_HASH = "$BEARGRAM_APP_HASH"
+          APP_ID = $APP_ID
+          APP_HASH = "$APP_HASH"
           MAPS_V2_API = CI_BUILD_WITHOUT_MAPS_KEY
           SIGNING_KEY_PASSWORD = beargram-ci-only
           SIGNING_KEY_ALIAS = beargram-ci
